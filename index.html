@@ -17,25 +17,45 @@
           id="tobogan-glb"
           src="./src/assets/tobogan.glb"
         ></a-asset-item>
+        <!-- <a-asset-item
+          id="swing-glb"
+          src="./src/assets/swing.glb"
+        ></a-asset-item> -->
+        <a-asset-item
+          id="sandbox-glb"
+          src="./src/assets/sandbox.glb"
+        ></a-asset-item>
       </a-assets>
-      <a-entity position="2.287 2.084 -5.286">
+      <a-entity
+        position="0.277 1.411 -3.951"
+        scale="1.05 1.05 1.05"
+        color="#A4837C"
+      >
         <a-gltf-model src="#tobogan-glb"></a-gltf-model>
       </a-entity>
+      <!-- <a-entity position="5.011 2.161 -4.683" scale="-1 -1 -1" color="#A4837C">
+        <a-gltf-model src="#swing-glb"></a-gltf-model>
+      </a-entity> -->
+      <a-entity position="4.362 1.005 1.452" scale="3 3 3" color="#A4837C">
+        <a-gltf-model src="#sandbox-glb"></a-gltf-model>
+      </a-entity>
       <a-entity light="type: ambient; color: #FFF; intensity: 3.14"></a-entity>
-      <a-sphere
-        position="1.956 0 -4.5"
-        rotation="-90 1 5"
-        scale="10.2 10.2 1"
+
+      <a-cylinder
+        position="0.238 -1.345 -3.867"
+        rotation="0 0 0"
+        scale="7.930 0.050 -8.530"
         width="100"
         height="60"
-        color="#5B7243"
-      ></a-sphere>
+        color="#A4837C"
+      ></a-cylinder>
       <a-plane
-        position="0 0 -15"
+        position="0 0.135 -4.279"
         rotation="-90 0 0"
+        scale="0.530 0.600 1.9"
         width="60"
-        height="60"
-        color="#21241F"
+        height="50"
+        color="#A7826C"
       ></a-plane>
     </a-scene>
   </body>
