@@ -1,154 +1,145 @@
 <!doctype html>
 <html lang="fr">
   <head>
-     
     <meta charset="utf-8" />
-     
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-     
     <title>TD A-Frame</title>
-     
     <script type="module" src="/src/main.js"></script>
   </head>
 
   <body>
-     
     <a-scene
       background="color: #9E1B3B"
       fog="type: exponential; color: #9E1B3B;
-      density: 0.2"
+ density: 0.3"
     >
-         
       <a-assets timeout="10000">
-             
         <a-asset-item
           id="tobbogan-glb"
           src="./assets/tobbogan.glb"
         ></a-asset-item>
-             
+
         <a-asset-item id="swing-glb" src="./assets/swing.glb"></a-asset-item>
-             
+
         <a-asset-item
           id="sandbox-glb"
           src="./assets/sandbox.glb"
         ></a-asset-item>
-             
+
         <a-asset-item id="bench-glb" src="./assets/bench.glb"></a-asset-item>
-             
+
         <a-asset-item id="lamp-glb" src="./assets/lamp.glb"></a-asset-item>
-           
       </a-assets>
-         
+
       <a-entity
         position="0.238 1.061 -3.522"
         scale="0.8 0.8 0.8"
         rotation="0 30 0"
         tint="color: #6B0F3C; flat: true; fog: true"
       >
-             
         <a-gltf-model src="#tobbogan-glb"></a-gltf-model>
-           
       </a-entity>
-         
+
       <a-entity
         position="3.347 0.590 -3.354"
         scale="4 4 4"
         tint="color: #6B0F3C; flat: true; fog: true"
       >
-             
         <a-gltf-model src="#sandbox-glb"></a-gltf-model>
-           
       </a-entity>
-         
+
       <a-entity
         position="-2.002 0.830 -9.644"
         scale="1.05 1.05 1.05"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 -40 0"
       >
-             
         <a-gltf-model src="#swing-glb"></a-gltf-model>
-           
       </a-entity>
-         
+
       <a-entity
         position="-6.68 0.830 -4.97"
         scale="2 2 2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 180 0"
       >
-             
         <a-gltf-model src="#bench-glb"></a-gltf-model>
-           
       </a-entity>
-         
+
       <a-entity
         position="-6.68 0.830 -2.77"
         scale="2 2 2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 180 0"
       >
-             
         <a-gltf-model src="#bench-glb"></a-gltf-model>
-           
       </a-entity>
-         
+
       <a-entity
         position="7.15 0.830 -4.97"
         scale="2 2 2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 0 0"
       >
-             
         <a-gltf-model src="#bench-glb"></a-gltf-model>
-           
       </a-entity>
-         
+
       <a-entity
         position="7.15 0.830 -2.77"
         scale="2 2 2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 0 0"
       >
-             
         <a-gltf-model src="#bench-glb"></a-gltf-model>
-           
       </a-entity>
-         
+
       <a-entity
         position="8.220 0.221 -1.432"
         scale="0.2 0.2 0.2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 0 0"
       >
-             
         <a-gltf-model src="#lamp-glb"></a-gltf-model>
-           
       </a-entity>
-         
       <a-entity
         position="-7.081 0.221 -1.289"
         scale="0.2 0.2 0.2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 0 0"
       >
-             
         <a-gltf-model src="#lamp-glb"></a-gltf-model>
-           
       </a-entity>
-      <a-sphere position="-7.081 3.649 -1.289" radius="0.3" color="white"></a-sphere>
+      <a-sphere
+        position="-7.081 3.649 -1.289"
+        radius="0.1"
+        material="emissive: #FCEDD0; emissiveIntensity: 100 fog: false"
+      ></a-sphere>
       <a-light
-        type="point"
+        type="spot"
         color="white"
-        intensity="2"
-        distance="8"
+        intensity="50"
+        distance="10"
         decay="2"
         position="-7.081 3.649 -1.289"
+        penumbra="0.2"
+        rotation="0 -50 0"
       ></a-light>
-
-         
+      <a-sphere
+        position="8.220 3.722 -1.432"
+        radius="0.1"
+        material="emissive: #FCEDD0; emissiveIntensity: 100 fog: false"
+      ></a-sphere>
+      <a-light
+        type="spot"
+        color="white"
+        intensity="50"
+        distance="10"
+        decay="2"
+        position="8.220 3.722 -1.432"
+        penumbra="0.2"
+        rotation="0 50 0"
+      ></a-light>
       <!-- <a-entity light="type: ambient; color: #FFF; intensity: 3.14"></a-entity> -->
-         
       <a-cylinder
         position="0.238 0.131 -3.867"
         rotation="0 0 0"
@@ -156,7 +147,6 @@
         height="0.05"
         color="#6B0F3C"
       ></a-cylinder>
-         
       <a-plane
         position="0 0.135 -4.279"
         rotation="-90 0 0"
@@ -165,7 +155,6 @@
         height="50"
         color="#9E1B3B"
       ></a-plane>
-       
     </a-scene>
   </body>
 </html>
