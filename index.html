@@ -16,7 +16,7 @@
     <a-scene
       background="color: #9E1B3B"
       fog="type: exponential; color: #9E1B3B;
-      density: 0.1"
+      density: 0.2"
     >
          
       <a-assets timeout="10000">
@@ -26,20 +26,14 @@
           src="./assets/tobbogan.glb"
         ></a-asset-item>
              
-        <a-asset-item
-          id="swing-glb"
-          src="./assets/swing.glb"
-        ></a-asset-item>
+        <a-asset-item id="swing-glb" src="./assets/swing.glb"></a-asset-item>
              
         <a-asset-item
           id="sandbox-glb"
           src="./assets/sandbox.glb"
         ></a-asset-item>
              
-        <a-asset-item
-          id="bench-glb"
-          src="./assets/bench.glb"
-        ></a-asset-item>
+        <a-asset-item id="bench-glb" src="./assets/bench.glb"></a-asset-item>
              
         <a-asset-item id="lamp-glb" src="./assets/lamp.glb"></a-asset-item>
            
@@ -142,6 +136,15 @@
         <a-gltf-model src="#lamp-glb"></a-gltf-model>
            
       </a-entity>
+      <a-sphere position="-7.081 3.649 -1.289" radius="0.3" color="white"></a-sphere>
+      <a-light
+        type="point"
+        color="white"
+        intensity="2"
+        distance="8"
+        decay="2"
+        position="-7.081 3.649 -1.289"
+      ></a-light>
 
          
       <!-- <a-entity light="type: ambient; color: #FFF; intensity: 3.14"></a-entity> -->
