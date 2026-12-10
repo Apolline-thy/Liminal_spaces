@@ -15,7 +15,7 @@
     <a-scene
       background="color: #9E1B3B"
       fog="type: exponential; color: #9E1B3B;
-       density: 0.2"
+       density: 0"
     >
       <a-assets timeout="10000">
         <a-asset-item
@@ -35,9 +35,9 @@
         <a-asset-item id="lamp-glb" src="./assets/lamp.glb"></a-asset-item>
         <a-asset-item id="toy-glb" src="./assets/toy.glb"></a-asset-item>
       </a-assets>
-
+      <!-- toboggan -->
       <a-entity
-        position="1.435 1.061 -2.738"
+        position="0.666 1.061 -3.665"
         scale="0.8 0.8 0.8"
         rotation="0 20 0"
         tint="color: #6B0F3C; flat: true; fog: true"
@@ -52,7 +52,7 @@
       >
         <a-gltf-model src="#sandbox-glb"></a-gltf-model>
       </a-entity> -->
-
+      <!-- <balancoire></a-entity> -->
       <a-entity
         position="-2.002 0.830 -9.644"
         scale="1.05 1.05 1.05"
@@ -61,7 +61,7 @@
       >
         <a-gltf-model src="#swing-glb"></a-gltf-model>
       </a-entity>
-
+      <!-- banc gauche-->
       <a-entity
         position="-6.68 0.830 -4.97"
         scale="2 2 2"
@@ -79,7 +79,7 @@
       >
         <a-gltf-model src="#bench-glb"></a-gltf-model>
       </a-entity>
-
+      <!-- banc droite-->
       <a-entity
         position="7.15 0.830 -4.97"
         scale="2 2 2"
@@ -97,6 +97,7 @@
       >
         <a-gltf-model src="#bench-glb"></a-gltf-model>
       </a-entity>
+      <!-- jouet -->
       <a-entity
         position="7.045 0.756 -2.571"
         scale="2 2 2"
@@ -104,7 +105,7 @@
       >
         <a-gltf-model src="#toy-glb"></a-gltf-model>
       </a-entity>
-
+      <!-- lampadaire gauche -->
       <a-entity
         position="8.220 0.221 -1.432"
         scale="0.2 0.2 0.2"
@@ -113,12 +114,14 @@
       >
         <a-gltf-model src="#lamp-glb"></a-gltf-model>
       </a-entity>
+      <!-- <lampadaire droite></a-entity> -->
       <a-entity
         position="-7.081 0.221 -1.289"
         scale="0.2 0.2 0.2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 0 0"
       >
+        <!-- lumiere gauche -->
         <a-gltf-model src="#lamp-glb"></a-gltf-model>
       </a-entity>
       <a-sphere
@@ -137,6 +140,7 @@
         rotation="0 -50 0"
         animation="property: light.intensity; from: 30; to: 10; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine"
       ></a-light>
+      <!--lumiere droite -->
       <a-sphere
         position="8.220 3.722 -1.432"
         radius="0.1"
@@ -153,7 +157,7 @@
         rotation="0 50 0"
         animation="property: light.intensity; from: 30; to: 10; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine"
       ></a-light>
-      <!-- <a-entity light="type: ambient; color: #FFF; intensity: 3.14"></a-entity> -->
+      <!--sol -->
       <a-cylinder
         position="0.238 0.131 -3.867"
         rotation="0 0 0"
@@ -169,12 +173,12 @@
         height="20"
         color="#9E1B3B"
       ></a-plane>
-      <a-cylinder
+      <!-- <a-cylinder
         position="0.238 6 -3.867"
         color="black"
         height="0.05"
         animation="property: scale; from: 0 0 0; to: 10 10 10 ; loop: false; dur: 10000; easing: linear"
-      ></a-cylinder>
+      ></a-cylinder> -->
     </a-scene>
   </body>
 </html>
