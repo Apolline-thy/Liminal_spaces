@@ -8,10 +8,14 @@
   </head>
 
   <body>
+    <div id="ecran-entree">
+      <p>METTEZ UN CASQUE AUDIO</p>
+      <button id="btn-entrer">ENTRER DANS LE LIEU</button>
+    </div>
     <a-scene
       background="color: #9E1B3B"
       fog="type: exponential; color: #9E1B3B;
-       density: 0"
+       density: 0.2"
     >
       <a-assets timeout="10000">
         <a-asset-item
@@ -29,6 +33,7 @@
         <a-asset-item id="bench-glb" src="./assets/bench.glb"></a-asset-item>
 
         <a-asset-item id="lamp-glb" src="./assets/lamp.glb"></a-asset-item>
+        <a-asset-item id="toy-glb" src="./assets/toy.glb"></a-asset-item>
       </a-assets>
 
       <a-entity
@@ -92,6 +97,13 @@
       >
         <a-gltf-model src="#bench-glb"></a-gltf-model>
       </a-entity>
+      <a-entity
+        position="7.045 0.756 -2.571"
+        scale="2 2 2"
+        rotation="81.900 68.480 0"
+      >
+        <a-gltf-model src="#toy-glb"></a-gltf-model>
+      </a-entity>
 
       <a-entity
         position="8.220 0.221 -1.432"
@@ -117,12 +129,13 @@
       <a-light
         type="spot"
         color="white"
-        intensity="50"
+        intensity="30"
         distance="10"
         decay="2"
         position="-7.081 3.649 -1.289"
         penumbra="0.2"
         rotation="0 -50 0"
+        animation="property: light.intensity; from: 30; to: 10; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine"
       ></a-light>
       <a-sphere
         position="8.220 3.722 -1.432"
@@ -132,12 +145,13 @@
       <a-light
         type="spot"
         color="white"
-        intensity="50"
+        intensity="30"
         distance="10"
         decay="2"
         position="8.220 3.722 -1.432"
         penumbra="0.2"
         rotation="0 50 0"
+        animation="property: light.intensity; from: 30; to: 10; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine"
       ></a-light>
       <!-- <a-entity light="type: ambient; color: #FFF; intensity: 3.14"></a-entity> -->
       <a-cylinder
@@ -151,8 +165,8 @@
         position="0 0.135 -4.279"
         rotation="-90 0 0"
         scale="0.530 0.600 1.9"
-        width="60"
-        height="50"
+        width="40"
+        height="20"
         color="#9E1B3B"
       ></a-plane>
       <a-cylinder
