@@ -11,7 +11,7 @@
     <a-scene
       background="color: #9E1B3B"
       fog="type: exponential; color: #9E1B3B;
- density: 0.3"
+       density: 0"
     >
       <a-assets timeout="10000">
         <a-asset-item
@@ -32,21 +32,21 @@
       </a-assets>
 
       <a-entity
-        position="0.238 1.061 -3.522"
+        position="1.435 1.061 -2.738"
         scale="0.8 0.8 0.8"
-        rotation="0 30 0"
+        rotation="0 20 0"
         tint="color: #6B0F3C; flat: true; fog: true"
       >
         <a-gltf-model src="#tobbogan-glb"></a-gltf-model>
       </a-entity>
 
-      <a-entity
+      <!-- <a-entity
         position="3.347 0.590 -3.354"
         scale="4 4 4"
         tint="color: #6B0F3C; flat: true; fog: true"
       >
         <a-gltf-model src="#sandbox-glb"></a-gltf-model>
-      </a-entity>
+      </a-entity> -->
 
       <a-entity
         position="-2.002 0.830 -9.644"
@@ -155,6 +155,12 @@
         height="50"
         color="#9E1B3B"
       ></a-plane>
+      <a-cylinder
+        position="0.238 6 -3.867"
+        color="black"
+        height="0.05"
+        animation="property: scale; from: 0 0 0; to: 10 10 10 ; loop: false; dur: 10000; easing: linear"
+      ></a-cylinder>
     </a-scene>
   </body>
 </html>
