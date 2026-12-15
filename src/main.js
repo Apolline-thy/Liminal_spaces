@@ -61,3 +61,33 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const target = document.querySelector("#target");
+  const fallingObjects = document.querySelectorAll(".falling-object");
+  const sol = document.querySelector("#sol");
+  let startFallDone = false;
+  let completedFalls = 0;
+  let startPositionDone = false;
+
+  target.addEventListener("click", () => {
+    console.log("réticule sur le jouet");
+    if (startFallDone) return;
+
+    fallingObjects.forEach((object) => {
+      object.emit("startFall");
+    });
+    startFallDone = true;
+  });
+
+  fallingObjects.forEach((object) => {
+    object.addEventListener("animationcomplete", () => {
+      completedFalls += 1;
+
+      if (completedFalls !== fallingObjects.length || startPositionDone) return;
+
+      sol.emit("startPosition");
+      startPositionDone = true;
+    });
+  });
+});
