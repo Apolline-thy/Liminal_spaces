@@ -65,15 +65,44 @@ window.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", function () {
   const target = document.querySelector("#target");
   const fallingObjects = document.querySelectorAll(".falling-object");
+  const lampLights = document.querySelectorAll(".lamp-light");
+  const radioPlayer = document.querySelector("#radio-player");
+  const childrenPlayer = document.querySelector("#children-player");
+  const tobbogan = document.querySelector("#tobbogan");
+  const sol = document.querySelector("#sol");
   let startFallDone = false;
+  let completedFalls = 0;
+  let startPositionDone = false;
 
   target.addEventListener("click", () => {
     console.log("réticule sur le jouet");
     if (startFallDone) return;
 
+    radioPlayer.components.sound.stopSound();
     fallingObjects.forEach((object) => {
       object.emit("startFall");
     });
+    lampLights.forEach((light) => {
+      light.emit("startFall");
+    });
     startFallDone = true;
+  });
+
+  sol.addEventListener("startPosition", () => {
+    childrenPlayer.components.sound.stopSound();
+    tobbogan.components.sound__gate.stopSound();
+  });
+
+  fallingObjects.forEach((object) => {
+    object.addEventListener("animationcomplete__fall", () => {
+      completedFalls += 1;
+
+      if (completedFalls !== fallingObjects.length || startPositionDone) {
+        return;
+      }
+
+      sol.emit("startPosition");
+      startPositionDone = true;
+    });
   });
 });

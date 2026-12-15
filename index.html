@@ -59,14 +59,23 @@
           src="./public/sounds/radio.mp3"
           preload="auto"
         ></audio>
+
+        <audio
+          id="dreamcore"
+          src="./public/sounds/dreamcore.mp3"
+          preload="auto"
+        ></audio>
+        <audio
+          id="rumbling"
+          src="./public/sounds/rumbling.mp3"
+          preload="auto"
+        ></audio>
+        <audio id="gate" src="./public/sounds/gate.mp3" preload="auto"></audio>
       </a-assets>
       <a-entity
+        id="children-player"
         position="0 .5 -4"
-        sound="src: #children; autoplay: true; loop: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 1.5"
-      ></a-entity>
-      <a-entity
-        position="0 .5 -4"
-        sound="src: #radio; autoplay: true; loop: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 1.5"
+        sound="src: #children; autoplay: true; loop: false; volume: 1.5; refDistance: 1.5; rolloffFactor: 1.5"
       ></a-entity>
       <!-- toboggan -->
       <a-entity
@@ -75,7 +84,9 @@
         scale="0.8 0.8 0.8"
         rotation="0 20 0"
         tint="color: #6B0F3C; flat: true; fog: true"
-        animation__fall="property: position; from: 0.666 1.061 -3.665; to: 0.666 -5 -3.665; loop: false; dur: 20000; easing: linear; startEvents: startFall"
+        sound__dreamcore="src: #dreamcore; on: startFall; autoplay: false; loop: true; volume: 1; refDistance: 1.5; rolloffFactor: 1.5"
+        sound__gate="src: #gate; on: startFall; autoplay: false; loop: true; volume: 1; refDistance: 1.5; rolloffFactor: 1.5"
+        animation__fall="property: position; from: 0.666 1.061 -3.665; to: 0.666 -1.5 -3.665; loop: false; dur: 20000; easing: linear; startEvents: startFall"
       >
         <a-gltf-model
           id="tobbogan"
@@ -91,7 +102,7 @@
         scale="1.05 1.05 1.05"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 -40 0"
-        animation__fall="property: position; from: -2.002 0.830 -9.644; to: -2.002 -5 -9.644; loop: false; dur: 20000; easing: linear; startEvents: startFall"
+        animation__fall="property: position; from: -2.002 0.830 -9.644; to: -2.002 -1 -9.644; loop: false; dur: 10000; easing: linear; startEvents: startFall"
       >
         <a-gltf-model id="swing" class="target" src="#swing-glb"></a-gltf-model>
       </a-entity>
@@ -124,10 +135,12 @@
       </a-entity>
 
       <a-entity
+        id="radio-player"
         position="7.15 0.830 -2.77"
         scale="2 2 2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 0 0"
+        sound="src: #radio; autoplay: true; loop: false; volume: 0.8; refDistance: 1.5; rolloffFactor: 1.2"
       >
         <a-gltf-model src="#bench-glb"></a-gltf-model>
       </a-entity>
@@ -138,11 +151,6 @@
         rotation="81.900 68.480 0"
       >
         <a-gltf-model id="target" class="target" src="#toy-glb"></a-gltf-model>
-        <a-box
-          class="target-hit"
-          scale="1.2 1.6 1.2"
-          material="transparent: true; opacity: 0"
-        ></a-box>
       </a-entity>
       <!-- lampadaire gauche -->
       <a-entity
@@ -169,6 +177,7 @@
         material="emissive: #FCEDD0; emissiveIntensity: 100 fog: false"
       ></a-sphere>
       <a-light
+        class="lamp-light"
         type="spot"
         color="white"
         intensity="30"
@@ -177,7 +186,8 @@
         position="-7.081 3.649 -1.289"
         penumbra="0.2"
         rotation="0 -50 0"
-        animation="property: light.intensity; from: 30; to: 10; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine"
+        animation__flicker="property: light.intensity; from: 50; to: 10; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine; pauseEvents: startFall"
+        animation__stop="property: light.intensity; to: 0; dur: 1000; easing: linear; startEvents: startFall"
       ></a-light>
       <!--lumiere droite -->
       <a-sphere
@@ -186,6 +196,7 @@
         material="emissive: #FCEDD0; emissiveIntensity: 100 fog: false"
       ></a-sphere>
       <a-light
+        class="lamp-light"
         type="spot"
         color="white"
         intensity="30"
@@ -194,7 +205,8 @@
         position="8.220 3.722 -1.432"
         penumbra="0.2"
         rotation="0 50 0"
-        animation="property: light.intensity; from: 30; to: 10; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine"
+        animation__flicker="property: light.intensity; from: 50; to: 10; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine; pauseEvents: startFall"
+        animation__stop="property: light.intensity; to: 0; dur: 1000; easing: linear; startEvents: startFall"
       ></a-light>
       <!--sol -->
       <a-cylinder
@@ -205,6 +217,7 @@
         radius="5"
         height="5"
         color="#6B0F3C"
+        sound__rumbling="src: #rumbling; on: startPosition; autoplay: false; loop: true; volume: 1; refDistance: 1.5; rolloffFactor: 1.5"
         animation="property: position; from: 0.238 -3.834 -3.867; to: 0.238 2 -3.867; loop: false; dur: 9000; easing: linear; startEvents: startPosition"
       ></a-cylinder>
       <a-plane
@@ -215,13 +228,6 @@
         height="20"
         color="#9E1B3B"
       ></a-plane>
-      <!-- <a-cylinder
-        id="falling-object"
-        position="0.238 6 -3.867"
-        color="black"
-        height="0.05"
-        animation="property: scale; from: 0 0 0; to: 10 10 10; loop: false; dur: 10000; easing: linear; startEvents: startFall"
-      ></a-cylinder> -->
     </a-scene>
   </body>
 </html>
