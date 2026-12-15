@@ -48,7 +48,26 @@
         <a-asset-item id="bench-glb" src="./assets/bench.glb"></a-asset-item>
         <a-asset-item id="lamp-glb" src="./assets/lamp.glb"></a-asset-item>
         <a-asset-item id="toy-glb" src="./assets/toy.glb"></a-asset-item>
+
+        <audio
+          id="children"
+          src="./public/sounds/children.mp3"
+          preload="auto"
+        ></audio>
+        <audio
+          id="radio"
+          src="./public/sounds/radio.mp3"
+          preload="auto"
+        ></audio>
       </a-assets>
+      <a-entity
+        position="0 .5 -4"
+        sound="src: #children; autoplay: true; loop: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 1.5"
+      ></a-entity>
+      <a-entity
+        position="0 .5 -4"
+        sound="src: #radio; autoplay: true; loop: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 1.5"
+      ></a-entity>
       <!-- toboggan -->
       <a-entity
         class="falling-object"
@@ -56,7 +75,7 @@
         scale="0.8 0.8 0.8"
         rotation="0 20 0"
         tint="color: #6B0F3C; flat: true; fog: true"
-        animation="property: position; from: 0.666 1.061 -3.665; to: 0.666 -5 -3.665; loop: false; dur: 20000; easing: linear; startEvents: startFall"
+        animation__fall="property: position; from: 0.666 1.061 -3.665; to: 0.666 -5 -3.665; loop: false; dur: 20000; easing: linear; startEvents: startFall"
       >
         <a-gltf-model
           id="tobbogan"
@@ -72,7 +91,7 @@
         scale="1.05 1.05 1.05"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 -40 0"
-        animation="property: position; from: -2.002 0.830 -9.644; to: -2.002 -5 -9.644; loop: false; dur: 20000; easing: linear; startEvents: startFall"
+        animation__fall="property: position; from: -2.002 0.830 -9.644; to: -2.002 -5 -9.644; loop: false; dur: 20000; easing: linear; startEvents: startFall"
       >
         <a-gltf-model id="swing" class="target" src="#swing-glb"></a-gltf-model>
       </a-entity>
@@ -196,13 +215,13 @@
         height="20"
         color="#9E1B3B"
       ></a-plane>
-      <a-cylinder
-        id="hole"
+      <!-- <a-cylinder
+        id="falling-object"
         position="0.238 6 -3.867"
         color="black"
         height="0.05"
-        animation="property: scale; from: 0 0 0; to: 10 10 10; loop: false; dur: 10000; easing: linear; startEvents: startHole"
-      ></a-cylinder>
+        animation="property: scale; from: 0 0 0; to: 10 10 10; loop: false; dur: 10000; easing: linear; startEvents: startFall"
+      ></a-cylinder> -->
     </a-scene>
   </body>
 </html>
