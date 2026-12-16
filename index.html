@@ -70,7 +70,6 @@
           src="./public/sounds/rumbling.mp3"
           preload="auto"
         ></audio>
-        <audio id="gate" src="./public/sounds/gate.mp3" preload="auto"></audio>
       </a-assets>
       <a-entity
         id="children-player"
@@ -85,8 +84,7 @@
         rotation="0 20 0"
         tint="color: #6B0F3C; flat: true; fog: true"
         sound__dreamcore="src: #dreamcore; on: startFall; autoplay: false; loop: true; volume: 1; refDistance: 1.5; rolloffFactor: 1.5"
-        sound__gate="src: #gate; on: startFall; autoplay: false; loop: true; volume: 1; refDistance: 1.5; rolloffFactor: 1.5"
-        animation__fall="property: position; from: 0.666 1.061 -3.665; to: 0.666 -2 -3.665; loop: false; dur: 30000; easing: linear; startEvents: startFall"
+        animation__fall="property: position; from: 0.666 1.061 -3.665; to: 0.666 -3 -3.665; loop: false; dur: 10000; easing: linear; startEvents: startFall"
       >
         <a-gltf-model
           id="tobbogan"
@@ -102,53 +100,64 @@
         scale="1.05 1.05 1.05"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 -40 0"
-        animation__fall="property: position; from: -2.002 0.830 -9.644; to: -2.002 -1 -9.644; loop: false; dur: 20000; easing: linear; startEvents: startFall"
+        animation__fall="property: position; from: -2.002 0.830 -9.644; to: -2.002 -3 -9.644; loop: false; dur: 10000; easing: linear; startEvents: startFall"
       >
         <a-gltf-model id="swing" class="target" src="#swing-glb"></a-gltf-model>
       </a-entity>
       <!-- banc gauche-->
       <a-entity
+        class="falling-object"
         position="-6.68 0.830 -4.97"
         scale="2 2 2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 180 0"
+        animation__fall="property: position; from: -6.68 0.830 -4.97; to: -6.68 -3 -4.97; loop: false; dur: 10000; easing: linear; startEvents: startFall"
       >
         <a-gltf-model src="#bench-glb"></a-gltf-model>
       </a-entity>
 
       <a-entity
+        class="falling-object"
         position="-6.68 0.830 -2.77"
         scale="2 2 2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 180 0"
+        animation__fall="property: position; from: -6.68 0.830 -2.77; to: -6.68 -3 -2.77; loop: false; dur: 10000; easing: linear; startEvents: startFall"
       >
         <a-gltf-model src="#bench-glb"></a-gltf-model>
       </a-entity>
       <!-- banc droite-->
       <a-entity
+        class="falling-object"
         position="7.15 0.830 -4.97"
         scale="2 2 2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 0 0"
+        animation__fall="property: position; from: 7.15 0.830 -4.97; to: 7.15 -3 -4.97; loop: false; dur: 10000; easing: linear; startEvents: startFall"
       >
+        >
         <a-gltf-model src="#bench-glb"></a-gltf-model>
       </a-entity>
 
       <a-entity
+        class="falling-object"
         id="radio-player"
         position="7.15 0.830 -2.77"
         scale="2 2 2"
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 0 0"
+        animation__fall="property: position; from: 7.15 0.830 -2.77; to: 7.15 -3 -2.77; loop: false; dur: 10000; easing: linear; startEvents: startFall"
         sound="src: #radio; autoplay: true; loop: false; volume: 0.8; refDistance: 1.5; rolloffFactor: 1.2"
       >
         <a-gltf-model src="#bench-glb"></a-gltf-model>
       </a-entity>
       <!-- jouet -->
       <a-entity
+        class="falling-object"
         position="7.045 0.756 -2.571"
         scale="2 2 2"
         rotation="81.900 68.480 0"
+        animation__fall="property: position; from: 7.045 0.756 -2.571; to: 7.045 -3 -2.571; loop: false; dur: 10000; easing: linear; startEvents: startFall"
       >
         <a-gltf-model id="target" class="target" src="#toy-glb"></a-gltf-model>
       </a-entity>
