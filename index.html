@@ -71,6 +71,11 @@
           preload="auto"
         ></audio>
         <audio id="thankyou" src="./sounds/thankyou.mp3" preload="auto"></audio>
+        <audio
+          id="pinknoise"
+          src="./sounds/pinknoise.mp3"
+          preload="auto"
+        ></audio>
       </a-assets>
       <a-entity
         id="children-player"
@@ -79,11 +84,13 @@
       ></a-entity>
       <!-- toboggan -->
       <a-entity
+        id="tobbogan-object"
         class="falling-object"
         position="0.666 1.061 -3.665"
         scale="0.8 0.8 0.8"
         rotation="0 20 0"
         tint="color: #6B0F3C; flat: true; fog: true"
+        sound__pinknoise="src: #pinknoise; on: startFall; autoplay: false; loop: true; volume: 1; refDistance: 1.5; rolloffFactor: 1.5"
         sound__dreamcore="src: #dreamcore; on: startFall; autoplay: false; loop: true; volume: 1; refDistance: 1.5; rolloffFactor: 1.5"
         animation__fall="property: position; from: 0.666 1.061 -3.665; to: 0.666 -3 -3.665; delay: 1500; loop: false; dur: 12000; easing: linear; startEvents: startFall"
       >
@@ -156,6 +163,7 @@
       <a-entity
         class="falling-object"
         position="7.045 0.756 -2.571"
+        tint="color: #D9769A; flat: true; fog: true"
         scale="2 2 2"
         rotation="81.900 68.480 0"
         animation__fall="property: position; from: 7.045 0.756 -2.571; to: 7.045 -3 -2.571; loop: false; dur: 10000; easing: linear; startEvents: startFall"

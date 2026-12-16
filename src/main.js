@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const lampLights = document.querySelectorAll(".lamp-light");
   const radioPlayer = document.querySelector("#radio-player");
   const childrenPlayer = document.querySelector("#children-player");
-  const tobbogan = document.querySelector("#tobbogan");
+  const pinknoisePlayer = document.querySelector("#tobbogan-object");
   const sol = document.querySelector("#sol");
   let startFallDone = false;
   let completedFalls = 0;
@@ -91,6 +91,9 @@ document.addEventListener("DOMContentLoaded", function () {
       fallingObjects.forEach((object) => {
         object.emit("startFall");
       });
+      setTimeout(() => {
+        pinknoisePlayer.components.sound__pinknoise.stopSound();
+      }, 7000);
       lampLights.forEach((light) => {
         light.emit("startFall");
       });
@@ -99,7 +102,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   sol.addEventListener("startPosition", () => {
     childrenPlayer.components.sound.stopSound();
-    tobbogan.components.sound__gate.stopSound();
   });
 
   fallingObjects.forEach((object) => {
