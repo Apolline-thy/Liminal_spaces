@@ -70,6 +70,7 @@
           src="./public/sounds/rumbling.mp3"
           preload="auto"
         ></audio>
+        <audio id="thankyou" src="./sounds/thankyou.mp3" preload="auto"></audio>
       </a-assets>
       <a-entity
         id="children-player"
@@ -84,7 +85,7 @@
         rotation="0 20 0"
         tint="color: #6B0F3C; flat: true; fog: true"
         sound__dreamcore="src: #dreamcore; on: startFall; autoplay: false; loop: true; volume: 1; refDistance: 1.5; rolloffFactor: 1.5"
-        animation__fall="property: position; from: 0.666 1.061 -3.665; to: 0.666 -3 -3.665; loop: false; dur: 12000; easing: linear; startEvents: startFall"
+        animation__fall="property: position; from: 0.666 1.061 -3.665; to: 0.666 -3 -3.665; delay: 1500; loop: false; dur: 12000; easing: linear; startEvents: startFall"
       >
         <a-gltf-model
           id="tobbogan"
@@ -147,7 +148,7 @@
         tint="color: #6B0F3C; flat: true; fog: true"
         rotation="0 0 0"
         animation__fall="property: position; from: 7.15 0.830 -2.77; to: 7.15 -3 -2.77; loop: false; dur: 10000; easing: linear; startEvents: startFall"
-        sound="src: #radio; autoplay: true; loop: false; volume: 0.8; refDistance: 1.5; rolloffFactor: 1.2"
+        sound="src: #radio; autoplay: true; loop: true; volume: 0.8; refDistance: 1.5; rolloffFactor: 1.2"
       >
         <a-gltf-model src="#bench-glb"></a-gltf-model>
       </a-entity>
@@ -159,7 +160,12 @@
         rotation="81.900 68.480 0"
         animation__fall="property: position; from: 7.045 0.756 -2.571; to: 7.045 -3 -2.571; loop: false; dur: 10000; easing: linear; startEvents: startFall"
       >
-        <a-gltf-model id="target" class="target" src="#toy-glb"></a-gltf-model>
+        <a-gltf-model
+          id="target"
+          class="target"
+          src="#toy-glb"
+          sound__thankyou="src: #thankyou; autoplay: false; volume: 1"
+        ></a-gltf-model>
       </a-entity>
       <!-- lampadaire gauche -->
       <a-entity

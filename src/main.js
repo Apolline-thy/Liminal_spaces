@@ -76,16 +76,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
   target.addEventListener("click", () => {
     console.log("réticule sur le jouet");
+    radioPlayer.components.sound.stopSound();
+    const thankyouSound = target.components.sound__thankyou;
+    if (thankyouSound) {
+      if (thankyouSound.isPlaying) {
+        thankyouSound.stopSound();
+      }
+      thankyouSound.playSound();
+    }
     if (startFallDone) return;
 
-    radioPlayer.components.sound.stopSound();
-    fallingObjects.forEach((object) => {
-      object.emit("startFall");
-    });
-    lampLights.forEach((light) => {
-      light.emit("startFall");
-    });
     startFallDone = true;
+    setTimeout(() => {
+      fallingObjects.forEach((object) => {
+        object.emit("startFall");
+      });
+      lampLights.forEach((light) => {
+        light.emit("startFall");
+      });
+    }, 3000);
   });
 
   sol.addEventListener("startPosition", () => {
