@@ -71,7 +71,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const pinknoisePlayer = document.querySelector("#tobbogan-object");
   const sol = document.querySelector("#sol");
   let startFallDone = false;
-  let completedFalls = 0;
   let startPositionDone = false;
 
   target.addEventListener("click", () => {
@@ -106,14 +105,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   fallingObjects.forEach((object) => {
     object.addEventListener("animationcomplete__fall", () => {
-      completedFalls += 1;
+      if (startPositionDone) return;
 
-      if (completedFalls !== fallingObjects.length || startPositionDone) {
-        return;
-      }
-
-      sol.emit("startPosition");
       startPositionDone = true;
+      sol.emit("startPosition");
     });
   });
 });
