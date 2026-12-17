@@ -72,6 +72,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const sol = document.querySelector("#sol");
   let startFallDone = false;
   let startPositionDone = false;
+  const startPosition = () => {
+    if (startPositionDone) return;
+
+    startPositionDone = true;
+    sol.emit("startPosition");
+  };
 
   target.addEventListener("click", () => {
     console.log("réticule sur le jouet");
@@ -90,6 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
       fallingObjects.forEach((object) => {
         object.emit("startFall");
       });
+      setTimeout(startPosition, 7000);
       setTimeout(() => {
         pinknoisePlayer.components.sound__pinknoise.stopSound();
       }, 7000);
@@ -105,10 +112,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   fallingObjects.forEach((object) => {
     object.addEventListener("animationcomplete__fall", () => {
-      if (startPositionDone) return;
-
-      startPositionDone = true;
-      sol.emit("startPosition");
+      startPosition();
     });
   });
 });
