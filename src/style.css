@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap");
+
 html,
 body {
   margin: 0;
@@ -5,6 +7,7 @@ body {
   height: 100%;
   overflow: hidden;
   background: #9e1b3b;
+  font-family: "Playfair", serif;
 }
 
 canvas {
@@ -53,22 +56,116 @@ canvas {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #0c0d10;
-  color: #dff1ff;
-  font-family: monospace;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(119 35 65 / 34%), transparent 48%),
+    radial-gradient(ellipse at 50% 110%, rgb(158 27 59 / 23%), transparent 55%),
+    #100b10;
+  color: #f3e7df;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1.35rem;
   transition: opacity 1s ease;
+  font-family: "Playfair", Georgia, serif;
+}
+
+#ecran-entree::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 38%,
+    rgb(0 0 0 / 58%) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+#ecran-entree::after {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgb(239 215 204 / 17%);
+  content: "";
+  pointer-events: none;
+}
+
+#ecran-entree > * {
+  position: relative;
+  z-index: 1;
+}
+
+#ecran-entree h1 {
+  margin: 0;
+  color: #f3e7df;
+  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 4px 35px rgb(224 144 157 / 25%);
+}
+
+#ecran-entree p {
+  margin: 0.6rem 0 1.15rem;
+  color: #d2aeb2;
+  font-family: Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-align: center;
 }
 
 #btn-entrer {
-  background: transparent;
-  color: #dff1ff;
-  border: 1px solid #dff1ff;
-  padding: 0.8rem 1.6rem;
+  min-height: 48px;
+  padding: 0.85rem 1.65rem;
+  border: 1px solid rgb(242 218 210 / 44%);
+  background: rgb(113 28 57 / 58%);
+  color: #f3e7df;
   font-family: inherit;
+  font-size: 0.77rem;
+  letter-spacing: 0.12em;
   cursor: pointer;
+  box-shadow: 0 0 28px rgb(158 27 59 / 17%);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+#btn-entrer:hover {
+  transform: translateY(-2px);
+  border-color: #e8c4c0;
+  background: #8a2748;
+  box-shadow: 0 0 38px rgb(198 88 117 / 28%);
+}
+
+#btn-entrer:focus-visible {
+  outline: 2px solid #f3e7df;
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  #ecran-entree {
+    gap: 1.1rem;
+  }
+
+  #ecran-entree::after {
+    inset: 12px;
+  }
+
+  #ecran-entree p {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ecran-entree,
+  #btn-entrer {
+    transition: none;
+  }
 }
